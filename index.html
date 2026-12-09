@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b50">
+  <meta name="description" content="CurioIA — planeje vídeos curtos com inteligência artificial.">
+  <title>CurioIA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">🎬</div>
+    <div><strong>CurioIA</strong><small>Ideias que viram vídeos</small></div>
+    <span class="free">GRÁTIS</span>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">CRIADOR DE VÍDEOS</p>
+      <h1>O que vamos criar hoje?</h1>
+      <p>Prepare ideias, roteiros e planos de cenas para seus vídeos verticais.</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. Escolha o modo</h2>
+      <div class="modes">
+        <button class="mode selected" data-mode="ia" type="button">
+          <span class="mode-icon">✨</span><b>Vídeo com IA</b>
+          <small>Planejar cenas geradas por IA</small>
+        </button>
+        <button class="mode" data-mode="montagem" type="button">
+          <span class="mode-icon">🧩</span><b>Montagem</b>
+          <small>Imagens, narração e legendas</small>
+        </button>
+      </div>
+
+      <h2>2. Conte sua ideia</h2>
+      <label for="topic">Tema do vídeo</label>
+      <input id="topic" maxlength="120" placeholder="Ex.: 3 curiosidades sobre o espaço">
+      <div class="fields">
+        <div>
+          <label for="duration">Duração</label>
+          <select id="duration">
+            <option value="10">10 segundos</option>
+            <option value="15">15 segundos</option>
+            <option value="30" selected>30 segundos</option>
+            <option value="45">45 segundos</option>
+            <option value="60">60 segundos</option>
+          </select>
+        </div>
+        <div>
+          <label for="style">Estilo</label>
+          <select id="style">
+            <option>Curioso e surpreendente</option>
+            <option>Divertido</option>
+            <option>Documentário</option>
+            <option>Educativo</option>
+          </select>
+        </div>
+      </div>
+      <button id="create" class="primary" type="button">✨ Criar meu roteiro</button>
+      <p class="hint">Esta primeira versão cria o roteiro e o plano de cenas no próprio aparelho. A geração automática de vídeo será conectada numa próxima etapa.</p>
+    </section>
+
+    <section id="result" class="panel result" hidden>
+      <div class="result-head"><h2>Seu plano de vídeo</h2><span class="pill">9:16 · Shorts</span></div>
+      <div id="resultText"></div>
+      <div class="actions">
+        <button id="copy" class="secondary" type="button">Copiar roteiro</button>
+        <button id="download" class="secondary" type="button">Baixar .txt</button>
+      </div>
+    </section>
+
+    <section class="note">
+      <b>Próximas funções</b>
+      <p>Conectar serviços gratuitos de voz, imagens e edição. Serviços externos podem ter limites de uso ou exigir cadastro.</p>
+    </section>
+  </main>
+  <footer>CurioIA · Protótipo inicial</footer>
+  <script src="app.js"></script>
+</body>
+</html>

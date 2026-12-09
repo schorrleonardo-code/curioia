@@ -1,0 +1,9 @@
+{
+  "name": "CurioIA",
+  "short_name": "CurioIA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#142b50",
+  "description": "Crie roteiros e planos para vídeos curtos."
+}
