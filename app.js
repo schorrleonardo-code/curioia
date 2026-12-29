@@ -51,4 +51,147 @@ document.getElementById("download").addEventListener("click",()=>{
   const url=URL.createObjectURL(blob);const a=document.createElement("a");
   a.href=url;a.download="roteiro-curioia.txt";a.click();URL.revokeObjectURL(url);
 });
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}(() => {
+  const botao = document.createElement("button");
+  botao.textContent = "🎬 Gerar vídeo";
+  botao.className = "primary";
+
+  const midias = document.getElementById("midias");
+  midias.parentElement.appendChild(botao);
+
+  botao.addEventListener("click", async () => {
+    const plano = window.currentPlan;
+    const arquivos = Array.from(midias.files)
+      .filter(f => f.type.startsWith("image/"));
+
+    if (!plano) {
+      alert("Crie o roteiro primeiro.");
+      return;
+    }
+
+    if (!arquivos.length) {
+      alert("Selecione pelo menos uma imagem.");
+      return;
+    }
+
+    if (!window.MediaRecorder) {
+      alert("Seu navegador não suporta essa gravação.");
+      return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Gerando vídeo...";
+
+    try {
+      const imagens = await Promise.all(
+        arquivos.map(f => createImageBitmap(f))
+      );
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1280;
+
+      const ctx = canvas.getContext("2d");
+      const stream = canvas.captureStream(24);
+      const gravador = new MediaRecorder(stream);
+      const partes = [];
+
+      gravador.ondataavailable = e => {
+        if (e.data.size) partes.push(e.data);
+      };
+
+      gravador.onstop = () => {
+        const blob = new Blob(partes, {
+          type: gravador.mimeType
+        });
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "video-curioia.webm";
+        link.textContent = "⬇ Baixar vídeo pronto";
+        botao.after(link);
+
+        stream.getTracks().forEach(t => t.stop());
+        imagens.forEach(img => img.close());
+        botao.disabled = false;
+        botao.textContent = "🎬 Gerar outro vídeo";
+      };
+
+      const inicio = performance.now();
+      const duracao = Number(plano.duration) * 1000;
+
+      gravador.start();
+
+      function desenhar(agora) {
+        const tempo = agora - inicio;
+        const segundos = tempo / 1000;
+
+        const indice = Math.min(
+          plano.scenes.length - 1,
+          Math.floor(segundos / Number(plano.duration) *
+          plano.scenes.length)
+        );
+
+        const img = imagens[indice % imagens.length];
+
+        const escala = Math.max(
+          canvas.width / img.width,
+          canvas.height / img.height
+        );
+
+        const w = img.width * escala;
+        const h = img.height * escala;
+
+        ctx.drawImage(
+          img,
+          (720 - w) / 2,
+          (1280 - h) / 2,
+          w,
+          h
+        );
+
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        ctx.fillRect(0, 920, 720, 360);
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 38px sans-serif";
+        ctx.textAlign = "center";
+
+        const texto = indice === 0
+          ? plano.hook
+          : plano.scenes[indice].desc;
+
+        const palavras = texto.split(" ");
+        let linha = "";
+        let y = 1010;
+
+        for (const palavra of palavras) {
+          const teste = linha + palavra + " ";
+
+          if (ctx.measureText(teste).width > 640) {
+            ctx.fillText(linha, 360, y);
+            linha = palavra + " ";
+            y += 52;
+          } else {
+            linha = teste;
+          }
+        }
+
+        ctx.fillText(linha, 360, y);
+
+        if (tempo < duracao) {
+          requestAnimationFrame(desenhar);
+        } else {
+          gravador.stop();
+        }
+      }
+
+      requestAnimationFrame(desenhar);
+
+    } catch (erro) {
+      alert("Não foi possível gerar o vídeo.");
+      botao.disabled = false;
+      botao.textContent = "🎬 Gerar vídeo";
+    }
+  });
+})();
