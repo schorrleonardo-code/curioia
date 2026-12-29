@@ -79,6 +79,47 @@
     </section>
   </main>
   <footer>CurioIA · Protótipo inicial</footer>
+  
+  <section class="painel">
+  <h2>3. Adicione suas imagens e vídeos</h2>
+
+  <input
+    type="file"
+    id="midias"
+    accept="image/*,video/*"
+    multiple
+  >
+
+  <h3>Prévia</h3>
+  <div id="previa"></div>
+</section>
+
+<script>
+const seletor = document.getElementById("midias");
+const previa = document.getElementById("previa");
+
+seletor.addEventListener("change", () => {
+  previa.innerHTML = "";
+
+  Array.from(seletor.files).forEach(arquivo => {
+    const url = URL.createObjectURL(arquivo);
+    let elemento;
+
+    if (arquivo.type.startsWith("image/")) {
+      elemento = document.createElement("img");
+    } else {
+      elemento = document.createElement("video");
+      elemento.controls = true;
+    }
+
+    elemento.src = url;
+    elemento.style.width = "100%";
+    elemento.style.borderRadius = "12px";
+    elemento.style.marginTop = "10px";
+    previa.appendChild(elemento);
+  });
+});
+</script>
   <script src="app.js"></script>
 </body>
 </html>
