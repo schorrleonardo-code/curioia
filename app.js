@@ -51,7 +51,9 @@ document.getElementById("download").addEventListener("click",()=>{
   const url=URL.createObjectURL(blob);const a=document.createElement("a");
   a.href=url;a.download="roteiro-curioia.txt";a.click();URL.revokeObjectURL(url);
 });
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}(() => {
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+
+(() => {
   const botao = document.createElement("button");
   botao.textContent = "🎬 Gerar vídeo";
   botao.className = "primary";
@@ -194,4 +196,4 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
       botao.textContent = "🎬 Gerar vídeo";
     }
   });
-})();
+})();  
